@@ -1,6 +1,7 @@
-# Vivek Chowdary — Cinematic Personal Portfolio
+# Vivek Chowdary — Student Developer Portfolio
 
-A premium, dark, cinematic single-page portfolio. Pure HTML/CSS/JS — no build
+A cinematic single-page portfolio presenting Vivek as a B.Tech Data Science and
+Artificial Intelligence student at IIT Bhilai. Pure HTML/CSS/JS — no build
 step, no framework lock-in, deployable anywhere static files are served.
 
 ## Architecture
@@ -23,18 +24,21 @@ vivek-portfolio/
     └── portrait-candid.jpg  # Beyond Technology section
 ```
 
-**To update content, edit `js/data.js` only** — academics, projects, skills,
-links and the marquee all render from that file. No other file needs to change.
+Most portfolio content is maintained in `js/data.js`: academics, project cards,
+grouped skills, current learning areas, mentorship, links and the marquee.
+Section structure and hand-written case study content remain in `index.html`.
 
 ## Editing guide (`js/data.js`)
 
 | Key          | What it controls                                              |
 |--------------|---------------------------------------------------------------|
 | `SITE`       | Name, email, social links, marquee phrases, resume URL        |
-| `ACADEMICS`  | Academic timeline entries (year, title, org, description)     |
+| `ACADEMICS`  | Academic entries; `featured: true` marks the current programme |
 | `FEATURED`   | Project cards under “Things I’ve Built” (below Rank2Seat)     |
 | `PROJECTS`   | Cards in “The Full Archive” section                           |
-| `SKILLS`     | Chips in “Technology I’m Exploring”                           |
+| `SKILL_GROUPS` | Technical skills with honest learning/practice labels       |
+| `LEARNING`   | Editable current learning focus areas                         |
+| `EXPERIENCE` | Mentorship and other verified learning activities             |
 
 Status values: `"live"`, `"experimental"`, `"archived"` — each renders with a
 distinct pill so visitors can tell finished work from experiments.

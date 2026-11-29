@@ -13,9 +13,9 @@ const SITE = {
   linkedin: "https://www.linkedin.com/in/vivek-chowdary-22722a392",
   resumeUrl: null, // Set to a real PDF path (e.g. "assets/resume.pdf") once available. Stays hidden while null.
   marquee: [
-    "Exploring Technology",
-    "Building Products",
-    "Creating What’s Next",
+    "Learning Through Code",
+    "Building Practical Projects",
+    "Growing Into Software Engineering",
   ],
 };
 
@@ -45,10 +45,11 @@ const ACADEMICS = [
   
   {
     year: "2025",
-    title: "B.Tech, Data Science & Artificial Intelligence",
+    title: "B.Tech in Data Science and Artificial Intelligence",
     org: "Indian Institute of Technology Bhilai",
-    desc: "Admitted to the Bachelor of Technology programme in Data Science and Artificial Intelligence at IIT Bhilai.",
+    desc: "Admitted to the B.Tech programme in Data Science and Artificial Intelligence in 2025.",
     tag: "Current",
+    featured: true,
   },
 ];
 
@@ -124,17 +125,69 @@ const PROJECTS = [
   },
 ];
 
-/* ---------- Technology areas of interest (no proficiency claims) ---------- */
-const SKILLS = [
-  { name: "Python", note: "Language" },
-  { name: "Data Structures & Algorithms", note: "Foundations" },
-  { name: "Artificial Intelligence", note: "Field" },
-  { name: "Machine Learning", note: "Field" },
-  { name: "Data Science", note: "Field" },
-  { name: "Backend Engineering", note: "Craft" },
-  { name: "Data Engineering", note: "Craft" },
-  { name: "SaaS Development", note: "Building" },
-  { name: "Product Development", note: "Building" },
+/* ---------- Skills and learning areas (honest, non-graded labels) ---------- */
+const SKILL_GROUPS = [
+  {
+    title: "Programming",
+    skills: [
+      { name: "Python", label: "Practising" },
+      { name: "JavaScript", label: "Building Projects With" },
+      { name: "TypeScript", label: "Building Projects With" },
+      { name: "Java", label: "Practising" },
+      { name: "Dart", label: "Building Projects With" },
+      { name: "C", label: "Practising" },
+    ],
+  },
+  {
+    title: "Core Foundations",
+    skills: [
+      { name: "Data Structures & Algorithms", label: "Practising" },
+      { name: "Problem Solving", label: "Practising" },
+    ],
+  },
+  {
+    title: "Technology Interests",
+    skills: [
+      { name: "Artificial Intelligence & Machine Learning", label: "Learning" },
+      { name: "Data Science & Analytics", label: "Learning" },
+      { name: "Backend Engineering", label: "Learning" },
+      { name: "Data Engineering", label: "Learning" },
+      { name: "SaaS & Product Development", label: "Exploring" },
+    ],
+  },
+];
+
+const LEARNING = [
+  {
+    title: "Python Programming",
+    desc: "Practising programming fundamentals through exercises and hands-on work.",
+  },
+  {
+    title: "DSA & Problem Solving",
+    desc: "Strengthening core data structures, algorithms, and problem-solving habits.",
+  },
+  {
+    title: "AI/ML Fundamentals",
+    desc: "Exploring foundational concepts in artificial intelligence and machine learning.",
+  },
+  {
+    title: "Backend Development",
+    desc: "Learning how backend services and application APIs are structured.",
+  },
+  {
+    title: "Data Science",
+    desc: "Building familiarity with data analysis and the data-science workflow.",
+  },
+];
+
+const EXPERIENCE = [
+  {
+    period: "Feb 2026 — Mar 2026",
+    organization: "Futureex.ai",
+    title: "Data Structures & Algorithms Mentorship Programme",
+    type: "Mentorship",
+    desc: "Participated in a mentorship programme focused on developing problem-solving and programming knowledge through structured DSA practice.",
+  },
 ];
 
 /* Expose to main.js */
@@ -142,4 +195,6 @@ window.SITE = SITE;
 window.ACADEMICS = ACADEMICS;
 window.FEATURED = FEATURED;
 window.PROJECTS = PROJECTS;
-window.SKILLS = SKILLS;
+window.SKILL_GROUPS = SKILL_GROUPS;
+window.LEARNING = LEARNING;
+window.EXPERIENCE = EXPERIENCE;

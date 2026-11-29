@@ -9,9 +9,24 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Render: academic timeline ---------- */
+  const academics = window.ACADEMICS || [];
+  const educationHighlight = document.getElementById("educationHighlight");
   const timeline = document.getElementById("timeline");
-  if (timeline && window.ACADEMICS) {
-    timeline.innerHTML = window.ACADEMICS.map(
+  const currentEducation = academics.find((entry) => entry.featured);
+  if (educationHighlight && currentEducation) {
+    educationHighlight.innerHTML = `
+      <article class="education-highlight-card reveal" data-reveal>
+        <div class="education-highlight-meta">
+          <span class="education-current">${currentEducation.tag}</span>
+          <span class="education-year">Admission year · ${currentEducation.year}</span>
+        </div>
+        <p class="education-institution">${currentEducation.org}</p>
+        <h3>${currentEducation.title}</h3>
+        <p class="education-description">${currentEducation.desc}</p>
+      </article>`;
+  }
+  if (timeline && academics.length) {
+    timeline.innerHTML = academics.filter((entry) => !entry.featured).map(
       (a) => `
       <div class="tl-item reveal" data-reveal>
         <div class="tl-year">${a.year}</div>
@@ -59,11 +74,52 @@
     projectGrid.innerHTML = window.PROJECTS.map((p) => card(p, true)).join("");
   }
 
-  /* ---------- Render: skill chips ---------- */
-  const chipCloud = document.getElementById("chipCloud");
-  if (chipCloud && window.SKILLS) {
-    chipCloud.innerHTML = window.SKILLS.map(
-      (s) => `<div class="chip">${s.name}<small>${s.note}</small></div>`
+  /* ---------- Render: grouped technical skills ---------- */
+  const skillGroups = document.getElementById("skillGroups");
+  if (skillGroups && window.SKILL_GROUPS) {
+    skillGroups.innerHTML = window.SKILL_GROUPS.map(
+      (group) => `
+      <article class="skill-group reveal" data-reveal>
+        <h3>${group.title}</h3>
+        <ul class="skill-list">
+          ${group.skills.map((skill) => `
+            <li class="skill-item">
+              <span class="skill-name">${skill.name}</span>
+              <span class="skill-label">${skill.label}</span>
+            </li>`).join("")}
+        </ul>
+      </article>`
+    ).join("");
+  }
+
+  /* ---------- Render: current learning ---------- */
+  const learningGrid = document.getElementById("learningGrid");
+  if (learningGrid && window.LEARNING) {
+    learningGrid.innerHTML = window.LEARNING.map(
+      (item) => `
+      <article class="learning-card reveal" data-reveal>
+        <span class="learning-marker" aria-hidden="true"></span>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        <span class="learning-label">Currently learning</span>
+      </article>`
+    ).join("");
+  }
+
+  /* ---------- Render: experience and mentorship ---------- */
+  const experienceGrid = document.getElementById("experienceGrid");
+  if (experienceGrid && window.EXPERIENCE) {
+    experienceGrid.innerHTML = window.EXPERIENCE.map(
+      (item) => `
+      <article class="experience-card reveal" data-reveal>
+        <div class="experience-period">${item.period}</div>
+        <div class="experience-content">
+          <span class="experience-type">${item.type}</span>
+          <h3>${item.title}</h3>
+          <p class="experience-organization">${item.organization}</p>
+          <p class="experience-description">${item.desc}</p>
+        </div>
+      </article>`
     ).join("");
   }
 
